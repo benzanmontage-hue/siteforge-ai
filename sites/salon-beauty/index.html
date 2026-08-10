@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salon Beauty · Kapsalon Arnhem</title>
+  <style>
+    /* ===== RESET & BASIS ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      color: #1f1f1f;
+      line-height: 1.5;
+    }
+
+    /* ===== KLEUREN ===== */
+    :root {
+      --primair: #e91e63;
+      --accent: #ff9800;
+    }
+
+    /* ===== NAVIGATIE ===== */
+    .navbar {
+      background-color: #ffffff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      padding: 0.9rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: -0.5px;
+      color: var(--primair);
+      text-decoration: none;
+      line-height: 1.2;
+    }
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #222;
+      font-size: 1rem;
+      transition: 0.2s;
+      padding: 0.3rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: var(--primair);
+      border-bottom-color: var(--accent);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(145deg, #fce4ec 0%, #fff3e0 100%);
+      padding: 4rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: var(--primair);
+      max-width: 900px;
+      margin-bottom: 0.75rem;
+      letter-spacing: -1px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: #3a3a3a;
+      max-width: 700px;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .cta-btn {
+      background-color: var(--primair);
+      color: white;
+      border: none;
+      padding: 1rem 2.8rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 10px 20px rgba(233, 30, 99, 0.25);
+      transition: 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .cta-btn:hover {
+      background-color: var(--accent);
+      box-shadow: 0 12px 24px rgba(255, 152, 0, 0.3);
+      transform: translateY(-3px);
+      border-color: var(--primair);
+    }
+
+    /* ===== SECTIES ===== */
+    .section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--primair);
+      margin-bottom: 2.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 5px;
+      background: var(--accent);
+      margin: 0.7rem auto 0;
+      border-radius: 10px;
+    }
+
+    /* ===== ABOUT ===== */
+    .about-text {
+      background-color: #fafafa;
+      border-left: 8px solid var(--accent);
+      padding: 2rem 2.5rem;
+      font-size: 1.25rem;
+      border-radius: 0 20px 20px 0;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+      max-width: 800px;
+      margin: 0 auto;
+      color: #2c2c2c;
+      font-weight: 450;
+    }
+
+    /* ===== DIENSTEN ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+      border: 1px solid #f0e0e6;
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primair);
+      box-shadow: 0 18px 36px rgba(233, 30, 99, 0.12);
+    }
+
+    .card-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.6rem;
+      color: var(--primair);
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .card p {
+      color: #444;
+      font-size: 1rem;
+    }
+
+    .card:nth-child(1) .card-icon { color: var(--primair); }
+    .card:nth-child(2) .card-icon { color: var(--accent); }
+    .card:nth-child(3) .card-icon { color: var(--primair); }
+    .card:nth-child(4) .card-icon { color: var(--accent); }
+
+    /* ===== CONTACT ===== */
+    .contact-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .contact-card {
+      background: #fff;
+      border-radius: 32px;
+      padding: 2.5rem 2.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 600px;
+      border: 1px solid #fce4ec;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      font-size: 1.15rem;
+      background: #faf6f8;
+      padding: 0.9rem 1.5rem;
+      border-radius: 60px;
+      border-left: 5px solid var(--accent);
+    }
+
+    .contact-item span:first-child {
+      font-size: 1.8rem;
+      min-width: 2rem;
+    }
+
+    .contact-item a {
+      color: #1e1e1e;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-item a:hover {
+      color: var(--primair);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background-color: #1a1a1a;
+      color: #e0e0e0;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+
+    .footer p {
+      margin: 0.3rem 0;
+      color: #ccc;
+      font-size: 0.95rem;
+    }
+
+    .footer .kvk {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1rem;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem 2rem;
+      }
+      .hero {
+        padding: 3rem 1rem;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .section {
+        padding: 3rem 1.2rem;
+      }
+      .contact-card {
+        padding: 2rem 1.2rem;
+      }
+      .contact-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.4rem;
+        padding: 1.2rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATIE -->
+  <nav class="navbar">
+    <a href="#" class="logo">Salon<span>Beauty</span></a>
+    <ul class="nav-links">
+      <li><a href="#over">Over</a></li>
+      <li><a href="#diensten">Diensten</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <h1>Jouw stralende look begint hier</h1>
+    <p>Kapsalon in Arnhem · 10 jaar passie & stijl</p>
+    <a href="#contact" class="cta-btn">Plan direct je afspraak</a>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="over" class="section">
+    <h2 class="section-title">Over Salon Beauty</h2>
+    <div class="about-text">
+      <strong>Wij zijn dé kapsalon in Arnhem.</strong> Al 10 jaar ervaring. Van klassiek tot trendsettend, wij zorgen voor een persoonlijke beleving en een knipbeurt die bij jou past.
+    </div>
+  </section>
+
+  <!-- DIENSTEN -->
+  <section id="diensten" class="section">
+    <h2 class="section-title">Onze diensten</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-icon">✂️</span>
+        <h3>Knippen</h3>
+        <p>Precisie en oog voor detail. Een coupe die jouw persoonlijkheid versterkt.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎨</span>
+        <h3>Kleuren</h3>
+        <p>Van subtiele highlights tot volledige transformatie. Glans en diepte.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">✨</span>
+        <h3>Styling</h3>
+        <p>Föhnen, krullen, steil of feestelijk. Perfect gestyled voor elke gelegenheid.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">💍</span>
+        <h3>Bruidskapsel</h3>
+        <p>Een onvergetelijke look voor jouw grote dag. Proefstyling inbegrepen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <h2 class="section-title">Contact & locatie</h2>
+    <div class="contact-wrapper">
+      <div class="contact-card">
+        <div class="contact-item">
+          <span>📞</span>
+          <a href="tel:+31261234567">026 - 123 45 67</a>
+        </div>
+        <div class="contact-item">
+          <span>✉️</span>
+          <a href="mailto:info@salonbeauty.nl">info@salonbeauty.nl</a>
+        </div>
+        <div class="contact-item">
+          <span>📍</span>
+          <span>Rijnstraat 12, 6811 EW Arnhem</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2025 Salon Beauty · Alle rechten voorbehouden</p>
+    <p class="kvk">KVK-nummer: 83427112</p>
+    <p style="opacity: 0.7;">Arnhem · Al 10 jaar jouw vaste kapper</p>
+  </footer>
+
+</body>
+</html>

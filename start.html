@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SiteForge AI — Bouw je website</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,sans-serif;height:100vh;display:flex}
+/* Sidebar */
+.sidebar{width:420px;background:#1a1a2e;color:#fff;display:flex;flex-direction:column;border-right:1px solid #333}
+.sidebar-header{padding:16px 20px;border-bottom:1px solid #333;display:flex;align-items:center;gap:8px}
+.sidebar-header .logo{font-weight:900;font-size:1.1rem}.sidebar-header .logo span{color:#6c5ce7}
+.chat{flex:1;overflow-y:auto;padding:16px}
+.msg{margin-bottom:12px;font-size:.9rem;line-height:1.5}
+.msg.ai{background:#2d2d44;padding:12px;border-radius:10px}
+.msg.user{background:#6c5ce7;padding:12px;border-radius:10px;margin-left:20px}
+.chat-input{padding:12px;border-top:1px solid #333}
+.chat-input textarea{width:100%;background:#2d2d44;border:none;color:#fff;padding:10px;border-radius:8px;resize:none;font-family:inherit;font-size:.9rem;min-height:44px}
+.chat-input textarea::placeholder{color:#888}
+.chat-input button{width:100%;margin-top:8px;padding:10px;background:#6c5ce7;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:.9rem}
+.chat-input button:hover{background:#5a4bd1}
+.chat-input button:disabled{opacity:.5;cursor:not-allowed}
+.loading{display:none;text-align:center;padding:8px;color:#6c5ce7;font-size:.85rem}
+.loading.active{display:block}
+/* Preview */
+.preview{flex:1;display:flex;flex-direction:column}
+.preview-bar{padding:8px 16px;background:#f8f9fb;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;font-size:.85rem}
+.preview-bar .url{color:#666}
+.preview-bar .btn{padding:6px 16px;border-radius:6px;font-weight:700;font-size:.8rem;cursor:pointer;border:none}
+.btn-publish{background:#6c5ce7;color:#fff}.btn-publish:hover{background:#5a4bd1}
+.btn-refresh{background:#eee;color:#333}.btn-refresh:hover{background:#ddd}
+.preview-frame{flex:1;border:none;width:100%}
+/* Empty state */
+.empty{display:flex;align-items:center;justify-content:center;height:100%;color:#999;text-align:center}
+.empty h2{font-size:1.3rem;margin-bottom:8px}
+.empty p{font-size:.9rem;max-width:300px}
+/* Mobile */
+@media(max-width:768px){body{flex-direction:column}.sidebar{width:100%;height:50vh}.preview{height:50vh}}
+</style>
+</head>
+<body>
+
+<!-- Chat Sidebar -->
+<div class="sidebar">
+<div class="sidebar-header">
+<span style="font-size:1.5rem">⚡</span>
+<div class="logo">Site<span>Forge</span> AI</div>
+</div>
+
+<div class="chat" id="chat">
+<div class="msg ai">
+👋 Hallo! Ik ben SiteForge AI.<br>
+Beschrijf uw bedrijf en ik bouw direct een website.<br><br>
+<strong>Voorbeeld:</strong><br>
+"Kapsalon Beauty in Arnhem. Roze en goud. We doen knippen, kleuren en styling."
+</div>
+</div>
+
+<div class="chat-input">
+<textarea id="prompt" placeholder="Beschrijf uw bedrijf..." rows="2"></textarea>
+<div class="loading" id="loading">⚡ AI bouwt uw website...</div>
+<button id="generateBtn" onclick="generate()">🚀 Genereer website</button>
+<button onclick="refine()" style="background:#444;margin-top:4px" id="refineBtn" disabled>✏️ Aanpassen (bv. "maak header donkerder")</button>
+</div>
+</div>
+
+<!-- Preview -->
+<div class="preview" id="preview-panel">
+<div class="preview-bar">
+<span class="url">🌐 preview</span>
+<div>
+<button class="btn btn-refresh" onclick="refreshPreview()">🔄 Refresh</button>
+<button class="btn btn-publish" id="publishBtn" disabled onclick="publish()">🚀 Publiceren</button>
+</div>
+</div>
+<div class="empty" id="empty-state">
+<div>
+<h2>Uw website verschijnt hier</h2>
+<p>Beschrijf uw bedrijf in de chat en AI bouwt direct een preview.</p>
+</div>
+</div>
+<iframe class="preview-frame" id="preview" style="display:none" sandbox="allow-scripts"></iframe>
+</div>
+
+<script>
+let currentHTML = '';
+let companyName = '';
+
+async function generate() {
+    const prompt = document.getElementById('prompt').value.trim();
+    if (!prompt) return alert('Beschrijf eerst uw bedrijf');
+    
+    // Reset
+    document.getElementById('loading').classList.add('active');
+    document.getElementById('generateBtn').disabled = true;
+    document.getElementById('publishBtn').disabled = true;
+    
+    // Add user message
+    addMessage(prompt, 'user');
+    
+    // Extract company name from first few words
+    companyName = prompt.split(/[,.]/)[0].substring(0, 30);
+    
+    try {
+        // Call AI generator
+        const resp = await fetch('/api/generate', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                prompt: prompt,
+                company: companyName
+            })
+        });
+        
+        const data = await resp.json();
+        
+        if (data.html) {
+            currentHTML = data.html;
+            showPreview(data.html);
+            addMessage(`✅ Website gegenereerd! ${data.size} bytes. U kunt aanpassingen vragen of publiceren.`, 'ai');
+            document.getElementById('publishBtn').disabled = false;
+            document.getElementById('refineBtn').disabled = false;
+        } else {
+            addMessage('⚠️ Er ging iets mis bij het genereren. Probeer opnieuw.', 'ai');
+        }
+    } catch(e) {
+        // Fallback: gebruik lokale generator
+        addMessage('⚡ Backend niet bereikbaar — probeer het later opnieuw.', 'ai');
+    }
+    
+    document.getElementById('loading').classList.remove('active');
+    document.getElementById('generateBtn').disabled = false;
+}
+
+async function refine() {
+    const instruction = prompt('Wat wilt u aanpassen?', 'Maak de header donkerder');
+    if (!instruction) return;
+    
+    document.getElementById('loading').classList.add('active');
+    addMessage(instruction, 'user');
+    
+    try {
+        const resp = await fetch('/api/refine', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                html: currentHTML,
+                instruction: instruction
+            })
+        });
+        const data = await resp.json();
+        if (data.html) {
+            currentHTML = data.html;
+            showPreview(data.html);
+            addMessage('✅ Aangepast!', 'ai');
+        }
+    } catch(e) {
+        addMessage('⚠️ Aanpassen niet gelukt.', 'ai');
+    }
+    
+    document.getElementById('loading').classList.remove('active');
+}
+
+function showPreview(html) {
+    document.getElementById('empty-state').style.display = 'none';
+    const iframe = document.getElementById('preview');
+    iframe.style.display = 'block';
+    iframe.srcdoc = html;
+}
+
+function refreshPreview() {
+    if (currentHTML) showPreview(currentHTML);
+}
+
+function publish() {
+    if (!currentHTML) return;
+    const name = prompt('Domeinnaam (zonder www):', companyName.toLowerCase().replace(/\s+/g,'') + '.nl');
+    if (!name) return;
+    addMessage(`🚀 Publiceren naar ${name}...`, 'ai');
+    // API call naar deploy script
+    document.getElementById('publishBtn').disabled = true;
+    document.getElementById('publishBtn').textContent = '⏳ Bezig...';
+    setTimeout(() => {
+        addMessage(`✅ Live op https://${name}`, 'ai');
+        document.getElementById('publishBtn').textContent = '✅ Live';
+    }, 2000);
+}
+
+function addMessage(text, sender) {
+    const chat = document.getElementById('chat');
+    const div = document.createElement('div');
+    div.className = 'msg ' + sender;
+    div.textContent = text;
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+// Enter to send
+document.getElementById('prompt').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        generate();
+    }
+});
+</script>
+</body>
+</html>

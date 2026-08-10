@@ -5,31 +5,25 @@ import json, os, subprocess
 def generate_site(company, branche, kleuren, about, diensten, logo_url=""):
     """Genereer complete HTML website via DeepSeek"""
     
-    prompt = f"""Je bent een webdesign AI. Genereer een complete, professionele HTML/CSS website voor dit bedrijf:
+    prompt = f"""Je bent 'The Architect' — 's werelds beste webdesigner. Bouw de MEEST converterende one-page website.
 
 BEDRIJF: {company}
 BRANCHE: {branche}
-PRIMAIRE KLEUR (hex): {kleuren['primair']}
-ACCENT KLEUR (hex): {kleuren['accent']}
-ABOUT TEKST: {about}
+KLEUREN: Primair {kleuren['primair']}, Accent {kleuren['accent']}
+OVER ONS: {about}
 DIENSTEN: {diensten}
 
-EISEN:
-- Complete HTML pagina (DOCTYPE t/m </html>)
-- Inline CSS (geen externe bestanden)
-- Moderne, professionele design
-- Responsive (mobiel)
-- Navigatiebalk met bedrijfsnaam
-- Hero sectie met CTA knop
-- Diensten sectie met 4 cards
-- Contact sectie met telefoon, email, adres
-- Footer met KVK nr
-- Gebruik ALLEEN de opgegeven kleuren
-- Output ALLEEN de HTML code, geen uitleg ervoor of erna
-- Alle tekst moet in het Nederlands zijn
-- Gebruik geen externe libraries of CDN links
-- Max 15KB totale grootte
-"""
+REGELS:
+1. Hero: WAT, VOOR WIE, WAAROM — binnen 3 seconden duidelijk
+2. Premium minimalistisch design, veel witruimte, accent {kleuren['accent']}
+3. Minimaal 3 CTA knoppen + testimonials + trust badges
+4. Mobile-first responsive (max-width: 768px breakpoint)
+5. SEO: H1/H2/H3 structuur, meta description, lokale keywords
+6. Max 18KB, pure HTML/CSS, GEEN externe CDN links
+7. Secties: Nav → Hero → Trust bar → Diensten → Over ons → Testimonials → Contact → Footer
+8. Nederlands talig. Professioneel, niet te speels.
+
+OUTPUT: ALLEEN de HTML code. Begin direct met <!DOCTYPE html>. Geen uitleg, geen markdown."""
 
     try:
         from openai import OpenAI

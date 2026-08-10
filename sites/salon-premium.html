@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description" content="Premium kapsalon in Arnhem | 12 jaar ervaring, 5000+ klanten. Knippen, kleuren, styling & bruidskapsels. Ontdek de beste salon van Arnhem.">
+  <title>Salon Beauty Arnhem | Premium Kapsalon & Styling</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #fff;
+      color: #1a1a1a;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    /* Minimalistisch, veel witruimte */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(145deg, #ffffff 0%, #faf7f5 100%);
+      padding: 6rem 0 5rem;
+      border-bottom: 1px solid #f0e8e8;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #fff3f0;
+      color: #e91e63;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      margin-bottom: 1.8rem;
+      border: 1px solid #ffdcdc;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 8vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      color: #1a1a1a;
+      max-width: 900px;
+      margin: 0 auto 1.2rem;
+    }
+
+    .hero h1 span {
+      color: #e91e63;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .hero-sub {
+      font-size: 1.3rem;
+      color: #4a4a4a;
+      max-width: 700px;
+      margin: 0 auto 2.2rem;
+      font-weight: 400;
+      padding: 0 10px;
+    }
+
+    .hero-sub strong {
+      color: #e91e63;
+      font-weight: 600;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary {
+      background: #e91e63;
+      color: white;
+      box-shadow: 0 8px 20px rgba(233, 30, 99, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: #c2185b;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(233, 30, 99, 0.3);
+    }
+
+    .btn-outline {
+      border: 1.5px solid #e91e63;
+      color: #e91e63;
+      background: white;
+    }
+
+    .btn-outline:hover {
+      background: #fff0f5;
+      border-color: #e91e63;
+    }
+
+    .hero-trust {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      color: #555;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .hero-trust span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-trust i {
+      color: #ff9800;
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    /* ===== SOCIAL PROOF / TRUST BAR ===== */
+    .stats-bar {
+      background: #faf7f5;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .stats-grid {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #e91e63;
+      line-height: 1;
+    }
+
+    .stat-item p {
+      color: #555;
+      font-weight: 500;
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+
+    /* ===== DIENSTEN ===== */
+    .services {
+      padding: 5rem 0;
+      background: #fff;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #1a1a1a;
+    }
+
+    .section-title p {
+      color: #666;
+      max-width: 600px;
+      margin: 0.8rem auto 0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: #fdfaf8;
+      border-radius: 24px;
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      border: 1px solid #f3e9e9;
+      transition: 0.2s;
+    }
+
+    .service-card:hover {
+      border-color: #ffcdd2;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.03);
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-price {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #e91e63;
+      margin: 0.8rem 0;
+    }
+
+    .service-price small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #777;
+    }
+
+    .service-card p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    .service-badge {
+      display: inline-block;
+      background: #fff0e0;
+      color: #ff9800;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.8rem;
+    }
+
+    /* ===== OVER ONS + CTA ===== */
+    .about {
+      background: #faf7f5;
+      padding: 5rem 0;
+    }
+
+    .about-grid {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .about-text {
+      flex: 1 1 300px;
+    }
+
+    .about-text h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text h2 span {
+      color: #e91e63;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      color: #444;
+      margin-bottom: 1.8rem;
+    }
+
+    .about-features {
+      list-style: none;
+      margin-bottom: 2.2rem;
+    }
+
+    .about-features li {
+      padding: 0.5rem 0;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .about-features li::before {
+      content: "★";
+      color: #ff9800;
+      font-weight: bold;
+    }
+
+    .about-highlight {
+      background: white;
+      padding: 2rem;
+      border-radius: 24px;
+      flex: 1 1 280px;
+      border: 1px solid #f0e0e0;
+      text-align: center;
+    }
+
+    .about-highlight .big-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: #e91e63;
+      line-height: 1;
+    }
+
+    .about-highlight p {
+      font-weight: 500;
+      color: #333;
+      margin-top: 0.5rem;
+    }
+
+    /* ===== LAATSTE CTA + REVIEWS ===== */
+    .final-cta {
+      padding: 5rem 0;
+      background: white;
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
+
+    .final-cta p {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 2.5rem;
+    }
+
+    .review-box {
+      background: #faf7f5;
+      border-radius: 40px;
+      padding: 2rem;
+      max-width: 700px;
+      margin: 2.5rem auto 0;
+      border: 1px solid #eee;
+    }
+
+    .review-stars {
+      color: #ff9800;
+      font-size: 1.5rem;
+      letter-spacing: 4px;
+      margin-bottom: 0.8rem;
+    }
+
+    .review-text {
+      font-size: 1.1rem;
+      font-style: italic;
+      color: #2a2a2a;
+      margin-bottom: 1.2rem;
+    }
+
+    .review-author {
+      font-weight: 600;
+      color: #e91e63;
+    }
+
+    .btn-large {
+      padding: 1.2rem 3.5rem;
+      font-size: 1.2rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid #eee;
+      padding: 2.5rem 0;
+      background: #fff;
+      text-align: center;
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    footer .brand {
+      font-weight: 700;
+      color: #e91e63;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Mobile first / responsive */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 4rem 0 3rem;
+      }
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+      .cta-group {
+        flex-direction: column;
+        align-items: center;
+      }
+      .btn {
+        width: 100%;
+        max-width: 300px;
+        text-align: center;
+      }
+      .stats-grid {
+        gap: 1.2rem;
+      }
+      .about-grid {
+        flex-direction: column;
+      }
+      .section-title h2,
+      .about-text h2,
+      .final-cta h2 {
+        font-size: 2rem;
+      }
+      .hero-trust {
+        gap: 1.2rem;
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO: WAT / VOOR WIE / WAAROM binnen 3 sec -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">★ Arnhem's premium kapsalon</div>
+      <h1>Jouw <span>haartransformatie</span> in Arnhem</h1>
+      <p class="hero-sub">
+        <strong>Voor mannen & vrouwen</strong> die het beste verdienen. 12 jaar ervaring, 5000+ tevreden klanten. 
+        Ontdek de salon waar stijl en kwaliteit samenkomen.
+      </p>
+      <div class="cta-group">
+        <a href="#diensten" class="btn btn-primary">Bekijk diensten</a>
+        <a href="#contact" class="btn btn-outline">Plan je afspraak</a>
+      </div>
+      <div class="hero-trust">
+        <span>⭐ 4.9/5 (Google reviews)</span>
+        <span><i>✓</i> 100% tevredenheidsgarantie</span>
+        <span><i>✓</i> Top-stylisten</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAAL BEWIJS / STATS -->
+  <section class="stats-bar">
+    <div class="container stats-grid">
+      <div class="stat-item">
+        <h3>12+</h3>
+        <p>Jaar ervaring</p>
+      </div>
+      <div class="stat-item">
+        <h3>5000+</h3>
+        <p>Tevreden klanten</p>
+      </div>
+      <div class="stat-item">
+        <h3>4.9★</h3>
+        <p>Gemiddelde score</p>
+      </div>
+      <div class="stat-item">
+        <h3>100%</h3>
+        <p>Kwaliteit</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIENSTEN (met prijzen) -->
+  <section class="services" id="diensten">
+    <div class="container">
+      <div class="section-title">
+        <h2>Onze diensten</h2>
+        <p>Voor elk type haar, elke stijl en elk moment.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-badge">populair</div>
+          <h3>Knippen</h3>
+          <div class="service-price">€25</div>
+          <p>Precisie knipbeurt, gewassen & gestyled door top-stylisten.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-badge">kleur specialist</div>
+          <h3>Kleuren</h3>
+          <div class="service-price">€45</div>
+          <p>Glans, balayage of full color — met premium producten.</p>
+        </div>
+        <div class="service-card">
+          <h3>Styling</h3>
+          <div class="service-price">€35</div>
+          <p>Föhnen, krullen, steil maken of een perfecte look voor events.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-badge">exclusief</div>
+          <h3>Bruidskapsel</h3>
+          <div class="service-price">€85</div>
+          <p>Bruid & bridal party. Onvergetelijke looks voor de grote dag.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVER ONS + VERTROUWEN -->
+  <section class="about" id="over-ons">
+    <div class="container about-grid">
+      <div class="about-text">
+        <h2>Salon <span>Beauty</span> Arnhem</h2>
+        <p>Al 12 jaar hét adres voor premium haarzorg in Arnhem. Onze stylisten combineren passie met vakmanschap — van modern tot klassiek.</p>
+        <ul class="about-features">
+          <li>Gecertificeerde top-stylisten</li>
+          <li>Persoonlijk advies & luxe sfeer</li>
+          <li>Alleen hoogwaardige producten</li>
+          <li>Altijd op tijd, altijd perfect</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Maak een afspraak</a>
+      </div>
+      <div class="about-highlight">
+        <div class="big-number">5000+</div>
+        <p>tevreden klanten in Arnhem & omgeving</p>
+        <div style="margin-top: 1.2rem; color: #ff9800; font-size: 1.2rem;">★★★★★</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEW + FINALE CTA -->
+  <section class="final-cta" id="contact">
+    <div class="container">
+      <h2>K
